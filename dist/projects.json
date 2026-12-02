@@ -1,0 +1,80 @@
+[
+  {
+    "repo": "MiniCut",
+    "name": "MiniCut",
+    "description": "A small, fast video editor for Mac. Cut clips, add titles and music, and give your footage a finishing touch.",
+    "category": "Video",
+    "platform": "macOS",
+    "url": "https://github.com/pandaguin/MiniCut/releases/latest",
+    "repository": "https://github.com/pandaguin/MiniCut",
+    "action": "Download app",
+    "logo": "assets/minicut.png",
+    "logoClass": "",
+    "wordmark": false
+  },
+  {
+    "repo": "Twesk",
+    "name": "Twesk",
+    "description": "Tasks, habits, notes, and a little adventure. Turn everyday progress into a world of your own.",
+    "category": "Productivity",
+    "platform": "Web",
+    "url": "https://pandaguin.github.io/Twesk/",
+    "repository": "https://github.com/pandaguin/Twesk",
+    "action": "Open app",
+    "logo": "assets/twesk.svg",
+    "logoClass": "flame",
+    "wordmark": false
+  },
+  {
+    "repo": "MoneyFeel",
+    "name": "MoneyFeel",
+    "description": "Find out how your money feels somewhere else. Compare purchasing power between cities in your home currency.",
+    "category": "Purchasing power",
+    "platform": "Web",
+    "url": "https://pandaguin.github.io/MoneyFeel/",
+    "repository": "https://github.com/pandaguin/MoneyFeel",
+    "action": "Open app",
+    "logo": "assets/moneyfeel.svg",
+    "logoClass": "",
+    "wordmark": false
+  },
+  {
+    "repo": "movement",
+    "name": "Movement",
+    "description": "Make room for a little movement. Guided exercise breaks, posture references, and a flexible weekly tracker.",
+    "category": "Wellbeing",
+    "platform": "Web",
+    "url": "https://pandaguin.github.io/movement/",
+    "repository": "https://github.com/pandaguin/movement",
+    "action": "Open app",
+    "logo": "assets/movement.svg",
+    "logoClass": "",
+    "wordmark": false
+  },
+  {
+    "repo": "Vintext",
+    "name": "Vintext",
+    "description": "A focused writing space with a vintage CRT glow. Settle in, find your rhythm, and let the words happen.",
+    "category": "Writing",
+    "platform": "Web",
+    "url": "https://pandaguin.github.io/Vintext/",
+    "repository": "https://github.com/pandaguin/Vintext",
+    "action": "Open app",
+    "logo": "assets/vintext.png",
+    "logoClass": "",
+    "wordmark": false
+  },
+  {
+    "repo": "u2-ranking",
+    "name": "U2 Ranked",
+    "description": "Every album. Your order. Rank sixteen U2 records, explore their tracklists, and save your list as an image.",
+    "category": "Music",
+    "platform": "Web",
+    "url": "https://pandaguin.github.io/u2-ranking/",
+    "repository": "https://github.com/pandaguin/u2-ranking",
+    "action": "Open app",
+    "logo": null,
+    "logoClass": "",
+    "wordmark": true
+  }
+]
