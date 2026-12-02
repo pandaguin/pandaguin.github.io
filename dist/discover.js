@@ -1,4 +1,4 @@
-import { fetchRepositories, makeProject, discoverLogo, discoverRelease, renderProject } from './projects.mjs';
+import { fetchRepositories, makeProject, discoverLogo, discoverRelease, renderProject } from './projects.mjs?v=643796eae4f8';
 
 const grid = document.querySelector('.projects');
 // Repository artwork is optional; a missing image becomes a readable monogram.
@@ -17,7 +17,7 @@ for (const image of grid.querySelectorAll('img')) {
 async function updateProjects() {
   try {
     const [repositories, overridesResponse, snapshotResponse] = await Promise.all([
-      fetchRepositories(), fetch('project-overrides.json'), fetch('projects.json')
+      fetchRepositories(), fetch('project-overrides.json', { cache: 'no-cache' }), fetch('projects.json', { cache: 'no-cache' })
     ]);
     if (!overridesResponse.ok || !snapshotResponse.ok) return;
     const overrides = await overridesResponse.json();

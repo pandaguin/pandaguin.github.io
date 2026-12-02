@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { fetchRepositories, makeProject, discoverLogo, discoverRelease, renderProject } from '../dist/projects.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
@@ -22,8 +23,19 @@ const projects = await Promise.all(repositories.map(async repo => {
   return project;
 }));
 const indexPath = new URL('index.html', dist);
-const html = await readFile(indexPath, 'utf8');
+let html = await readFile(indexPath, 'utf8');
 if (!html.includes('<!-- PROJECTS:START -->') || !html.includes('<!-- PROJECTS:END -->')) throw new Error('Project markers missing');
+// Version changed assets so returning visitors do not keep an older stylesheet or module.
+const hash = data => createHash('sha256').update(data).digest('hex').slice(0, 12);
+const moduleHash = hash(await readFile(new URL('projects.mjs', dist)));
+const discoveryPath = new URL('discover.js', dist);
+const discovery = (await readFile(discoveryPath, 'utf8')).replace(/from '\.\/projects\.mjs(?:\?v=[a-f0-9]+)?'/, `from './projects.mjs?v=${moduleHash}'`);
+await writeFile(discoveryPath, discovery);
+for (const asset of ['styles.css', 'theme.js', 'app.js', 'discover.js']) {
+  const version = hash(await readFile(new URL(asset, dist)));
+  const attribute = asset.endsWith('.css') ? 'href' : 'src';
+  html = html.replace(new RegExp(`${attribute}="${asset.replace('.', '\\.')}([^"\\s]*)"`), `${attribute}="${asset}?v=${version}"`);
+}
 await writeFile(indexPath, html.replace(/<!-- PROJECTS:START -->[\s\S]*?<!-- PROJECTS:END -->/, `<!-- PROJECTS:START -->\n${projects.map(renderProject).join('\n')}\n        <!-- PROJECTS:END -->`));
 await writeFile(new URL('projects.json', dist), JSON.stringify(projects, null, 2) + '\n');
 console.log(`Updated ${projects.length} projects in ${fileURLToPath(dist)}`);
